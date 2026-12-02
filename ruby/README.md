@@ -59,7 +59,7 @@ export CONSUMER_SECRET='your_consumer_secret'
 - `posts/like_a_tweet.rb` - Like a post
 - `posts/liked_tweets.rb` - Get posts liked by a user
 - `posts/liking_users.rb` - Get users who liked a post
-- `posts/lookup.rb` - Look up posts by ID
+- [`posts/lookup.rb`](posts/lookup.rb) - Look up posts by ID, including full text for long posts
 - `posts/quote_tweets.rb` - Get posts that quote a post
 - `posts/recent_search.rb` - Recent search (last 7 days)
 - `posts/recent_tweet_counts.rb` - Recent tweet counts
@@ -68,6 +68,15 @@ export CONSUMER_SECRET='your_consumer_secret'
 - `posts/search_recent.rb` - Recent search (alternative)
 - `posts/undo_a_retweet.rb` - Undo a repost
 - `posts/unlike_a_tweet.rb` - Unlike a post
+
+The lookup example requests `note_tweet` because `text` may contain only a preview
+of a long post. To print the full text from a successful lookup response:
+
+```ruby
+JSON.parse(response.body).fetch("data").each do |post|
+  puts post.dig("note_tweet", "text") || post.fetch("text")
+end
+```
 
 ### Users
 - `users/block_a_user.rb` - Block a user
