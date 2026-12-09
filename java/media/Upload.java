@@ -73,7 +73,7 @@ public class Upload {
     }
 
     public static void main(String[] args) throws Exception {
-        List<String> scopes = Arrays.asList("media.write", "tweet.read", "tweet.write", "users.read", "offline.access");
+        List<String> scopes = Arrays.asList("media", "tweet.read", "tweet.write", "users.read", "offline.access");
         String accessToken = resolveAccessToken(scopes);
 
         try (XClient client = new XClient(XClientConfig.builder().accessToken(accessToken).build())) {

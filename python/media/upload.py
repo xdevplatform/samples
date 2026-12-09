@@ -27,7 +27,7 @@ client_secret = os.environ.get("CLIENT_SECRET")
 redirect_uri = "https://example.com"
 
 # Set the scopes
-scopes = ["media.write", "tweet.read", "tweet.write", "users.read", "offline.access"]
+scopes = ["media", "tweet.read", "tweet.write", "users.read", "offline.access"]
 
 # Path to the media file you want to upload
 media_path = "path/to/your/image.jpg"

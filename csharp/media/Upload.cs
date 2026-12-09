@@ -63,7 +63,7 @@ public static class Upload
 
     public static async Task RunAsync()
     {
-        var scopes = new[] { "media.write", "tweet.read", "tweet.write", "users.read", "offline.access" };
+        var scopes = new[] { "media", "tweet.read", "tweet.write", "users.read", "offline.access" };
         var accessToken = await ResolveAccessTokenAsync(scopes);
 
         using var client = new XClient(new XClientOptions { AccessToken = accessToken });

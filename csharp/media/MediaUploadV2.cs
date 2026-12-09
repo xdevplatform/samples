@@ -63,7 +63,7 @@ public static class MediaUploadV2
 
     public static async Task RunAsync()
     {
-        var scopes = new[] { "media.write", "users.read", "tweet.read", "tweet.write", "offline.access" };
+        var scopes = new[] { "media", "users.read", "tweet.read", "tweet.write", "offline.access" };
         var accessToken = await ResolveAccessTokenAsync(scopes);
 
         using var client = new XClient(new XClientOptions { AccessToken = accessToken });

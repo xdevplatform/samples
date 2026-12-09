@@ -73,7 +73,7 @@ public class MediaUploadV2 {
     }
 
     public static void main(String[] args) throws Exception {
-        List<String> scopes = Arrays.asList("media.write", "users.read", "tweet.read", "tweet.write", "offline.access");
+        List<String> scopes = Arrays.asList("media", "users.read", "tweet.read", "tweet.write", "offline.access");
         String accessToken = resolveAccessToken(scopes);
 
         try (XClient client = new XClient(XClientConfig.builder().accessToken(accessToken).build())) {
