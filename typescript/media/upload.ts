@@ -71,7 +71,7 @@ async function createUserClient(scopes: string[]): Promise<Client> {
 }
 
 (async () => {
-  const client = await createUserClient(['media.write', 'tweet.read', 'tweet.write', 'users.read', 'offline.access']);
+  const client = await createUserClient(['media', 'tweet.read', 'tweet.write', 'users.read', 'offline.access']);
   const mediaPath = process.env.MEDIA_FILE || 'path/to/your/image.jpg';
   const base64Media = fs.readFileSync(mediaPath).toString('base64');
 

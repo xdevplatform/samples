@@ -73,7 +73,7 @@ async function createUserClient(scopes) {
 }
 
 (async () => {
-  const client = await createUserClient(['media.write', 'users.read', 'tweet.read', 'tweet.write', 'offline.access']);
+  const client = await createUserClient(['media', 'users.read', 'tweet.read', 'tweet.write', 'offline.access']);
   const videoPath = process.env.VIDEO_FILE || 'path/to/your/video.mp4';
   const allBytes = fs.readFileSync(videoPath);
 

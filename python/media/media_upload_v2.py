@@ -33,7 +33,7 @@ client_secret = os.environ.get("CLIENT_SECRET")
 redirect_uri = "https://example.com"
 
 # Set the scopes
-scopes = ["media.write", "users.read", "tweet.read", "tweet.write", "offline.access"]
+scopes = ["media", "users.read", "tweet.read", "tweet.write", "offline.access"]
 
 # Step 1: Create PKCE instance
 auth = OAuth2PKCEAuth(
