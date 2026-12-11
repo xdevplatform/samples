@@ -75,7 +75,7 @@ export CONSUMER_SECRET='your_consumer_secret'
 - `users/followers.rb` - Get user's followers
 - `users/following-lookup.rb` - Get users a user is following
 - `users/get_users_me_with_user_context.rb` - Get authenticated user (me)
-- `users/get_users_with_bearer_token.rb` - Look up users by username (bearer token)
+- `users/get_users_with_bearer_token.rb` - Look up users by ID (bearer token)
 - `users/get_users_with_user_context.rb` - Look up users by username (user context)
 - `users/lookup_blocks.rb` - Get users blocked by a user
 - `users/lookup_mutes.rb` - Get users muted by a user
