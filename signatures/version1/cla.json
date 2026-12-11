@@ -1,3 +1,12 @@
 {
-  "signedContributors": []
+  "signedContributors": [
+    {
+      "name": "santiagomed",
+      "id": 30184543,
+      "comment_id": 7608852554,
+      "created_at": "2026-12-11T03:34:07Z",
+      "repoId": 287069180,
+      "pullRequestNo": 219
+    }
+  ]
 }
