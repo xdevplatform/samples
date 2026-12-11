@@ -32,4 +32,4 @@ jobs:
           path-to-signatures: signatures/version1/cla.json
           path-to-document: https://github.com/xdevplatform/samples/blob/main/CLA.md
           branch: cla-signatures
-          allowlist: '*[bot]'
+          allowlist: '*[bot],cursoragent'
