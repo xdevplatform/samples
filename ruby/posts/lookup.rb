@@ -17,7 +17,7 @@ url = "https://api.x.com/2/tweets"
 
 query_params = {
   "ids": post_ids,
-  "tweet.fields": "created_at,author_id,lang,source,public_metrics"
+  "tweet.fields": "created_at,author_id,lang,source,public_metrics,note_tweet"
 }
 
 def lookup_posts(url, bearer_token, query_params)
