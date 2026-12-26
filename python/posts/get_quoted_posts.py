@@ -33,8 +33,11 @@ def main():
         max_results=100,
         tweet_fields=["created_at"]
     ):
-        all_posts.extend(page.data)
-        print(f"Fetched {len(page.data)} posts (total: {len(all_posts)})")
+        page_data = page.model_dump(
+            mode="json", include={"data"}, by_alias=True, exclude_unset=True
+        ).get("data") or []
+        all_posts.extend(page_data)
+        print(f"Fetched {len(page_data)} posts (total: {len(all_posts)})")
     
     print(f"\nTotal Quote Tweets: {len(all_posts)}")
     print(json.dumps({"data": all_posts[:5]}, indent=4, sort_keys=True))  # Print first 5 as example
