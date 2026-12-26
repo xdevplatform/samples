@@ -29,9 +29,10 @@ def main():
         max_results=100,  # Per page
         tweet_fields=["author_id", "created_at"]
     ):
-        # Access data attribute (model uses extra='allow' so data should be available)
-        # Use getattr with fallback in case data field is missing from response
-        page_data = getattr(page, 'data', []) or []
+        # JSON mode handles both typed Post objects and older dictionary results.
+        page_data = page.model_dump(
+            mode="json", include={"data"}, by_alias=True, exclude_unset=True
+        ).get("data") or []
         all_posts.extend(page_data)
         print(f"Fetched {len(page_data)} Posts (total: {len(all_posts)})")
     
