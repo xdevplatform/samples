@@ -28,6 +28,7 @@ const getUserTweets = async () => {
 
     // Use paginator for automatic pagination
     // we request the author_id expansion so that we can print out the user name later
+    let userName;
     const userTweets = new PostPaginator(
         async (token) => {
             const res = await client.users.getPosts(userId, {
@@ -36,6 +37,7 @@ const getUserTweets = async () => {
                 tweetFields: ['created_at'],
                 expansions: ['author_id']
             });
+            userName ??= res.includes?.users?.find(user => user.id === userId)?.username;
             return {
                 data: res.data ?? [],
                 meta: res.meta,
@@ -49,11 +51,6 @@ const getUserTweets = async () => {
     await userTweets.fetchNext();
     while (!userTweets.done) {
         await userTweets.fetchNext();
-    }
-
-    let userName;
-    if (userTweets.includes?.users && userTweets.includes.users.length > 0) {
-        userName = userTweets.includes.users[0].username;
     }
 
     console.dir(userTweets.posts, {
